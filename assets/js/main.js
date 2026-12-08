@@ -137,8 +137,19 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
+  const stepCounterText = document.getElementById("fcStepCounterText");
+  const stepLabelRight = document.getElementById("fcStepLabelRight");
+  const stepBars = document.querySelectorAll(".fc-step-bar");
+  const stepTitles = {
+    1: "Kebutuhan Pelatihan",
+    2: "Data Peserta",
+    3: "Konfirmasi",
+  };
+
   const goToStep = (targetStep) => {
     const stepStr = String(targetStep);
+    const currentNum = Number(targetStep);
+
     panels.forEach((panel) => {
       panel.classList.toggle(
         "is-active",
@@ -146,19 +157,18 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    indicators.forEach((ind) => {
-      const indStep = Number(ind.getAttribute("data-step-indicator"));
-      const currentNum = Number(targetStep);
-      ind.className =
-        "fc-step-indicator rounded-xl px-4 py-3 text-center border ";
+    if (stepCounterText) {
+      stepCounterText.textContent = `Langkah ${currentNum} dari 3`;
+    }
+    if (stepLabelRight) {
+      stepLabelRight.textContent = stepTitles[currentNum] || "";
+    }
 
-      if (indStep === currentNum) {
-        ind.className += "border-[#1D4ED8] bg-[#1D4ED8] text-white";
-      } else if (indStep < currentNum) {
-        ind.className += "border-[#1D4ED8]/40 bg-blue-50 text-[#1D4ED8]";
-      } else {
-        ind.className += "border-slate-200 bg-slate-50 text-slate-500";
-      }
+    stepBars.forEach((bar) => {
+      const barStep = Number(bar.getAttribute("data-step-bar"));
+      bar.className =
+        "fc-step-bar h-1 rounded-full transition-all duration-300 ";
+      bar.className += barStep <= currentNum ? "bg-[#16A34A]" : "bg-slate-200";
     });
 
     if (stepStr === "3") {
